@@ -1,3 +1,7 @@
+# Fixed project name, so ~/Jenkins_demo and the Jenkins workspace
+# both manage the SAME containers.
+name: jenkins_demo
+
 services:
   backend:
     build: ./Backend
@@ -7,6 +11,7 @@ services:
     environment:
       APP_NAME: "Jenkins Demo API"
       APP_MESSAGE: "Hello from Docker"
+      APP_VERSION: "${TAG:-latest}"   # shows the Jenkins build number in the app
     ports:
       - "8000:8000"   # for testing on the VM; AWS security group does not open 8000
     restart: unless-stopped
