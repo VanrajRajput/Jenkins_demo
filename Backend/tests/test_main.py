@@ -18,6 +18,7 @@ def test_greet():
     body = res.json()
     assert body["app_name"] == APP_NAME
     assert "message" in body
+    assert "version" in body
 
 
 def test_info():

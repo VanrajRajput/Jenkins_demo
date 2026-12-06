@@ -56,6 +56,7 @@ def greet():
     return {
         "app_name": APP_NAME,
         "message": APP_MESSAGE,
+        "version": APP_VERSION,
     }
 
 

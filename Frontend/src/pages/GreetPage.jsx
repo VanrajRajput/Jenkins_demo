@@ -21,6 +21,7 @@ function GreetPage() {
         <div>
           <p>App: {data.app_name}</p>
           <p>Message: {data.message}</p>
+          <p>Version: {data.version}</p>
         </div>
       )}
       {!data && !error && <p>Loading...</p>}

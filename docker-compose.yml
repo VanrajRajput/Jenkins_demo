@@ -10,7 +10,7 @@ services:
     container_name: backend
     environment:
       APP_NAME: "Jenkins Demo API"
-      APP_MESSAGE: "Hello from Docker"
+      APP_MESSAGE: "Hello from Jenkins auto deploy!"
       APP_VERSION: "${TAG:-latest}"   # shows the Jenkins build number in the app
     ports:
       - "8000:8000"   # for testing on the VM; AWS security group does not open 8000

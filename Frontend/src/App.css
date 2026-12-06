@@ -15,6 +15,7 @@ header {
 
 h1 {
   margin: 0;
+  color: #16a34a;       /* green title */
   font-size: 24px;
 }
 
@@ -24,7 +25,7 @@ nav {
 }
 
 nav a {
-  color: #2563eb;
+  color: #15803d;       /* green links */
   text-decoration: none;
 }
 
