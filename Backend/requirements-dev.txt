@@ -1,0 +1,4 @@
+# Packages needed only for testing (not installed in the production image)
+-r requirements.txt
+pytest
+httpx
