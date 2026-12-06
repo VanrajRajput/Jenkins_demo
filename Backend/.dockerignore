@@ -1,0 +1,13 @@
+# Files we do NOT copy into the image
+.env
+.env.*
+env/
+venv/
+.venv/
+__pycache__/
+*.pyc
+app.log
+app.log.*
+.gitignore
+Dockerfile
+.dockerignore

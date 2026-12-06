@@ -1,0 +1,37 @@
+services:
+  backend:
+    build: ./Backend
+    # TAG will be the Jenkins build number later. Default is "latest".
+    image: jenkins-demo-backend:${TAG:-latest}
+    container_name: backend
+    environment:
+      APP_NAME: "Jenkins Demo API"
+      APP_MESSAGE: "Hello from Docker"
+    ports:
+      - "8000:8000"   # for testing on the VM; AWS security group does not open 8000
+    restart: unless-stopped
+    # Docker checks the API every 10s. Frontend waits until it is healthy.
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+
+  frontend:
+    build:
+      context: ./Frontend
+      args:
+        VITE_API_URL: ""
+        VITE_APP_NAME: "Jenkins Demo"
+    image: jenkins-demo-frontend:${TAG:-latest}
+    container_name: frontend
+    environment:
+      # Vite proxy sends /api to the backend container ("backend" = service name)
+      API_PROXY_TARGET: "http://backend:8000"
+    ports:
+      - "80:4173"     # VM port 80 -> vite preview port 4173 in the container
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy

@@ -1,0 +1,11 @@
+# Files we do NOT copy into the image
+node_modules
+dist
+.env
+.env.*
+*.local
+*.log
+.vscode
+.idea
+Dockerfile
+.dockerignore
