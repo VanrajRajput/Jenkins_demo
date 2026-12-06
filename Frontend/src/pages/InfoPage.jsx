@@ -22,6 +22,7 @@ function InfoPage() {
           <p>App: {data.app_name}</p>
           <p>Status: {data.status}</p>
           <p>Detail: {data.detail}</p>
+          <p>Version: {data.version}</p>
         </div>
       )}
       {!data && !error && <p>Loading...</p>}

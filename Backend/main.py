@@ -10,6 +10,8 @@ load_dotenv()
 
 APP_NAME = os.getenv("APP_NAME", "API")
 APP_MESSAGE = os.getenv("APP_MESSAGE", "Hello")
+# Version = Jenkins build number (set by docker-compose). "dev" when run locally.
+APP_VERSION = os.getenv("APP_VERSION", "dev")
 
 LOG_FILE = "app.log"
 MAX_BYTES = 5 * 1024 * 1024  # 5 MB
@@ -65,6 +67,7 @@ def info():
         "app_name": APP_NAME,
         "status": "ok",
         "detail": f"{APP_NAME} is running",
+        "version": APP_VERSION,
     }
 
 
@@ -75,4 +78,5 @@ def health():
     return {
         "status": "healthy",
         "app_name": APP_NAME,
+        "version": APP_VERSION,
     }

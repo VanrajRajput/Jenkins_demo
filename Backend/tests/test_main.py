@@ -23,7 +23,9 @@ def test_greet():
 def test_info():
     res = client.get("/api/info")
     assert res.status_code == 200
-    assert res.json()["status"] == "ok"
+    body = res.json()
+    assert body["status"] == "ok"
+    assert "version" in body
 
 
 def test_unknown_route_returns_404():
